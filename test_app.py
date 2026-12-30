@@ -1,0 +1,58 @@
+import unittest
+from unittest.mock import patch
+
+import httpx
+from fastapi.testclient import TestClient
+from app import app, FREE, MODELS, ALL
+
+client = TestClient(app)
+question = [{"role":"user","content":"심야 라면집 이름을 세 개 추천해 줘."}]
+
+
+class Tests(unittest.TestCase):
+    def test_token_limits(self):
+        from app import Chat
+        self.assertEqual(Chat(messages=question).payload()["max_tokens"], 8192)
+        for model in set(MODELS) - {FREE}:
+            self.assertEqual(Chat(model=model, messages=question).payload()["max_tokens"], 512)
+            with self.assertRaises(ValueError):
+                Chat(model=model, messages=question, max_tokens=8192)
+
+    @patch("app.api_key", return_value="mock")
+    def test_length(self, _):
+        async def truncated(body, key):
+            yield {"choices":[{"delta":{"content":"일부"}}]}
+            yield {"choices":[{"delta":{}, "finish_reason":"length"}]}
+        with patch("app.generate", truncated):
+            result = client.post("/api/chat", json={"messages":question})
+            self.assertIn('"truncated": true', result.text)
+
+    def test_models(self):
+        self.assertEqual(client.get("/api/models").json()[0]["id"], FREE)
+        self.assertEqual(len(MODELS), 5)
+        self.assertEqual(client.get("/.env").status_code, 404)
+        self.assertEqual(client.post("/api/chat", json={"model":"unknown", "messages":question}).status_code, 422)
+
+    @patch("app.api_key", return_value="mock")
+    def test_chat(self, _):
+        real = httpx.AsyncClient
+        for mid, (_, supported) in MODELS.items():
+            for stream in (True, False):
+                def fake(request):
+                    import json
+                    data = json.loads(request.content)
+                    self.assertEqual(data["model"], mid)
+                    self.assertEqual(data["stream"], stream)
+                    self.assertEqual(set(data).intersection(ALL), set(supported))
+                    self.assertEqual(data["messages"][1:], question)
+                    if stream:
+                        return httpx.Response(200, text='data: {"choices":[{"delta":{"content":"응답"}}]}\n\ndata: [DONE]\n\n')
+                    return httpx.Response(200, json={"choices":[{"message":{"content":"응답"}}]})
+                with patch("app.httpx.AsyncClient", return_value=real(transport=httpx.MockTransport(fake))):
+                    result = client.post("/api/chat", json={"model":mid,"stream":stream,"messages":question})
+                    self.assertIn('응답', result.text)
+                    self.assertIn('"done": true', result.text)
+
+    @patch("app.api_key", return_value="")
+    def test_missing_key(self, _):
+        self.assertEqual(client.post("/api/chat", json={"messages":question}).status_code, 503)

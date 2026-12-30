@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모아 · AI 채팅</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/chat.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="flower" viewBox="0 0 100 100">
+<g fill="currentColor"><ellipse id="petal" cx="50" cy="27" rx="15" ry="26"/>
+<use href="#petal" transform="rotate(60 50 50)"/><use href="#petal" transform="rotate(120 50 50)"/>
+<use href="#petal" transform="rotate(180 50 50)"/><use href="#petal" transform="rotate(240 50 50)"/>
+<use href="#petal" transform="rotate(300 50 50)"/></g>
+<path fill="white" d="M50 29Q52 48 71 50Q52 52 50 71Q48 52 29 50Q48 48 50 29"/></symbol>
+</svg>
+<button id="shade" hidden aria-label="패널 닫기"></button>
+<aside id="left">
+<div class="brand"><svg><use href="#flower"/></svg>모아<button class="close" aria-label="대화 목록 닫기">×</button></div>
+<button id="create"><span>＋</span> 새 대화</button>
+<h2>대화 기록</h2><nav></nav>
+<small class="local">이 브라우저에만 저장돼요</small>
+</aside>
+<main>
+<header>
+<button id="menu" aria-label="대화 목록">☰</button>
+<select id="model" aria-label="모델 선택" disabled><option>불러오는 중</option></select>
+<span id="tier"></span>
+<button id="settings" aria-label="응답 설정"><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button>
+</header>
+<section id="scroll">
+<div id="welcome">
+<svg class="hero"><use href="#flower"/></svg>
+<h1>무엇을 도와드릴까요?</h1>
+<p>질문을 입력하거나 아래 예시로 시작해 보세요.</p>
+<div id="examples">
+<button data-q="심야 라면집 이름을 세 개 추천해 줘."><svg viewBox="0 0 24 24"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg>아이디어 찾기<small>심야 라면집 이름 짓기</small></button>
+<button data-q="나는 배를 먹었다. 이 문장에서 '배'를 영어로 한 단어로 번역해 줘."><svg viewBox="0 0 24 24"><path d="M2 5h12M8 2v3m3 0Q10 13 3 16M5 8l6 7m1 6 5-12 5 12m-8-4h6"/></svg>문맥 번역<small>‘배’는 영어로 뭘까?</small></button>
+<button data-q="FastAPI가 무엇인지 초보자도 알 수 있도록 비유를 들어 설명해 줘."><svg viewBox="0 0 24 24"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>개념 배우기<small>FastAPI 쉽게 이해하기</small></button>
+</div></div>
+<div id="chat" role="log" aria-label="대화 내용"></div>
+</section>
+<footer>
+<div id="notice" role="status"></div>
+<form><textarea maxlength="4000" placeholder="모아에게 물어보세요" rows="2" aria-label="메시지"></textarea>
+<div class="actions"><label><input type="checkbox" id="stream" checked><i></i>Stream</label><small id="cost"></small>
+<button id="send" aria-label="전송" disabled><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div></form>
+<small class="hint">Enter로 전송 · Shift + Enter로 줄바꿈</small>
+</footer>
+</main>
+<aside id="right">
+<div class="heading">응답 설정<button class="close" aria-label="설정 닫기">×</button></div>
+<div id="params"></div>
+<button id="reset">기본값으로 초기화</button>
+<p id="support"></p>
+</aside>
+</body></html>
