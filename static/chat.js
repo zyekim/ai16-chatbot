@@ -8,6 +8,7 @@ const params = {
   max_tokens: ['최대 출력 토큰', 64, 8192, 64, 8192, '응답 길이의 상한입니다. 모델에 따라 추론에 쓰인 토큰도 포함됩니다.']
 }
 const storageKey = 'moa.local.v1'
+const usagePanel = $('#usagePanel')
 const fresh = () => ({id: crypto.randomUUID(), messages: []})
 let sessions = [], current, models = [], pending
 try { sessions = JSON.parse(localStorage.getItem(storageKey)) || [] } catch {}
@@ -208,6 +209,7 @@ $('form').onsubmit = async e => {
     notice.textContent = err === 'length' ? '답변을 표시하기 전에 길이 제한에 도달했어요. 질문을 줄이거나 모델을 바꿔 보세요.' :
       code+' · '+(errors[code] || '답변을 받지 못했어요. 모델이나 설정을 확인하세요.')
   } finally {
+    usagePanel.contentWindow?.postMessage('refresh-usage',location.origin)
     if (pending === request) { pending = null; update(); input.focus() }
   }
 }

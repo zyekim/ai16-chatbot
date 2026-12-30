@@ -10,6 +10,20 @@ question = [{"role":"user","content":"심야 라면집 이름을 세 개 추천�
 
 
 class Tests(unittest.TestCase):
+    @patch("app.api_key", return_value="test-only")
+    def test_usage_public_fields(self, _):
+        values = dict(limit=1, limit_remaining=.75, usage=.25, usage_daily=.1,
+                      usage_weekly=.2, usage_monthly=.25)
+        data = dict(values, limit_reset=None, label="PRIVATE", email="PRIVATE")
+        with patch("admin.httpx.AsyncClient.get", return_value=httpx.Response(200, json={"data":data})):
+            result = client.get("/api/usage").json()
+            self.assertTrue(result.pop("checked"))
+            self.assertEqual(result, dict(values, reset=None))
+        with patch("admin.httpx.AsyncClient.get", return_value=httpx.Response(401, text="PRIVATE")):
+            response = client.get("/api/usage")
+            self.assertEqual(response.status_code, 401)
+            self.assertEqual(response.json(), {})
+
     def test_token_limits(self):
         from app import Chat
         self.assertEqual(Chat(messages=question).payload()["max_tokens"], 8192)

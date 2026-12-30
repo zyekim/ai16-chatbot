@@ -6,9 +6,11 @@ from typing import Literal
 import httpx
 from dotenv import dotenv_values
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, StreamingResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from admin import usage_summary
 
 ROOT = Path(__file__).parent
 FREE = "openrouter/free"
@@ -155,3 +157,25 @@ async def chat(req: Chat):
 
     return StreamingResponse(lines(), media_type="application/x-ndjson",
                              headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})
+
+
+@app.get("/usage")
+def usage_page():
+    return FileResponse(ROOT / "admin.html", headers={
+        "Content-Security-Policy": "default-src 'none'; connect-src 'self'; style-src 'unsafe-inline'; "
+                                   "script-src 'self' 'unsafe-inline'; frame-ancestors 'self'; base-uri 'none'",
+        "Referrer-Policy": "no-referrer",
+    })
+
+
+@app.get("/chart.js")
+def chart():
+    return FileResponse(ROOT / "chartjs/chart.umd.min.js", media_type="text/javascript")
+
+
+@app.get("/api/usage")
+async def usage():
+    result = await usage_summary(api_key())
+    if isinstance(result, JSONResponse):
+        return result
+    return JSONResponse(result, headers={"Cache-Control": "public, max-age=0, s-maxage=10"})
