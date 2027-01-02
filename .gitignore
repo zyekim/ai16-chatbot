@@ -1,9 +1,8 @@
 .env
 .env.*
-.claude/
 .venv/
+.local-eval/
 __pycache__/
 *.pyc
-node_modules/
+.DS_Store
 .vercel/
-!.env.example

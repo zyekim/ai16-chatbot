@@ -5,31 +5,46 @@
 <title>모아 · 사용량 관리</title>
 <link rel="icon" href="data:,">
 <style>
+/* This page permits inline styles only. */
+:root {
+  --accent: #3182f6;
+  --action-text: #1b64da;
+  --tint: #e8f3ff;
+  --ink: #191f28;
+  --secondary: #4e5968;
+  --muted: #6b7684;
+  --line: #e5e8eb;
+  --surface: #f2f4f6;
+  --subtle: #f9fafb;
+  --danger: #d22030;
+  --ui: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
 *{box-sizing:border-box}
-body{margin:0;color:#24233b;background:#f7f7fc;font:15px/1.6 "Segoe UI","Malgun Gothic",sans-serif;letter-spacing:-.3px}
-header{background:white;border-bottom:1px solid #e8e8f1}
+body{margin:0;color:var(--ink);background:var(--surface);font:15px/1.5 var(--ui);letter-spacing:-.005em}
+header{background:white;border-bottom:1px solid var(--line)}
 .wrap{max-width:880px;margin:auto;padding:0 24px}
 .row,header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
 header .wrap{height:70px}
 strong{display:flex;align-items:center;font-size:21px;gap:8px}
 svg{width:33px;height:33px}
-a{color:#5443c6;text-decoration:none;font-size:14px}
+a{color:var(--action-text);text-decoration:none;font-size:14px}
 a:hover{text-decoration:underline}
 h1{margin:0;font-size:28px;letter-spacing:-1px}
 .title{margin:44px 0 20px}
-p,small{margin:0;color:#686981;font-size:14px}
-button{color:white;background:#5a46ce;border:0;border-radius:12px;padding:11px 17px;font-weight:bold;cursor:pointer;white-space:nowrap}
-button:disabled{opacity:.62}
-section{padding:30px;background:white;border-radius:22px;border:1px solid #e6e6f0;box-shadow:0 4px 20px #36306005}
+p,small{margin:0;color:var(--muted);font-size:14px}
+button{color:white;background:var(--accent);border:0;border-radius:12px;padding:11px 17px;font-weight:bold;cursor:pointer;white-space:nowrap}
+button:disabled{opacity:.3}
+section{padding:30px;background:white;border-radius:20px;border:1px solid var(--line)}
 h2{font-size:16px;margin:0}
 #badge{color:#23725b;background:#e4f7ee;padding:4px 11px;border-radius:30px;font-size:13px}
 #badge.warn{background:#fff1de;color:#974b0c}
 #amount{font-size:clamp(32px,6vw,48px);letter-spacing:-1.5px;line-height:1.5}
-#limit{color:#70718a;font-size:18px}
-.meter{background:#eeedf8;overflow:hidden;border-radius:20px;height:14px;margin:16px 0 10px}
-#bar{height:100%;background:#6a55dc;border-radius:20px}
-#remaining{color:#5443c6}
-hr{border:0;border-top:1px solid #eeeef4;margin:25px 0 18px}
+#limit{color:var(--muted);font-size:18px}
+.meter{background:var(--surface);overflow:hidden;border-radius:20px;height:14px;margin:16px 0 10px}
+#bar{height:100%;background:var(--accent);border-radius:20px}
+#remaining{color:var(--action-text)}
+hr{border:0;border-top:1px solid var(--line);margin:25px 0 18px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 24px}
 .grid section{padding:20px 24px}
 .grid b{display:block;font-size:24px;overflow-wrap:anywhere}
@@ -55,12 +70,13 @@ footer .row{flex-wrap:wrap;margin-top:18px}
 .compact #remaining{font-weight:500}
 .compact #warning{font-size:12px;padding:7px}
 #mini{display:none}
-.compact #mini{display:block;margin-top:8px;padding-top:7px;border-top:1px solid #eeeef4;text-align:center;font-size:12px;font-weight:bold}
+.compact #mini{display:block;margin-top:8px;padding-top:7px;border-top:1px solid var(--line);text-align:center;font-size:12px;font-weight:bold}
 @media(max-width:550px){html:not(.compact) .summary{flex-direction:column;align-items:stretch}html:not(.compact) .ring{margin:auto}}
+section{font-variant-numeric:tabular-nums}
 </style>
 <script>if(location.search==='?compact')document.documentElement.classList.add('compact')</script>
 <script src="/chart.js"></script>
-<header><div class="wrap"><strong><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#6250d9"><ellipse id="petal" cx="50" cy="27" rx="15" ry="26"/><use href="#petal" transform="rotate(60 50 50)"/><use href="#petal" transform="rotate(120 50 50)"/><use href="#petal" transform="rotate(180 50 50)"/><use href="#petal" transform="rotate(240 50 50)"/><use href="#petal" transform="rotate(300 50 50)"/></g><path fill="white" d="M50 29Q52 48 71 50Q48 52 50 71Q48 52 29 50Q48 48 50 29"/></svg>모아</strong><small>전체 사용자 합계</small></div></header>
+<header><div class="wrap"><strong><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="var(--accent)"><ellipse id="petal" cx="50" cy="27" rx="15" ry="26"/><use href="#petal" transform="rotate(60 50 50)"/><use href="#petal" transform="rotate(120 50 50)"/><use href="#petal" transform="rotate(180 50 50)"/><use href="#petal" transform="rotate(240 50 50)"/><use href="#petal" transform="rotate(300 50 50)"/></g><path fill="white" d="M50 29Q52 48 71 50Q48 52 50 71Q48 52 29 50Q48 48 50 29"/></svg>모아</strong><small>전체 사용자 합계</small></div></header>
 <main class="wrap">
 <div class="row title"><div><h1>API 사용량</h1><small>OpenRouter 공유 한도 · USD</small></div><button id="refresh">↻ 새로고침</button></div>
 <p id="warning" role="alert" hidden></p>
@@ -93,7 +109,7 @@ const $ = id => document.getElementById(id)
 const compact = location.search === '?compact'
 const chart = new Chart($('usageChart'), {
   type:'doughnut',
-  data:{labels:['사용액','남은 한도'],datasets:[{data:[0,1],backgroundColor:['#6250d9','#e6e3fa'],borderWidth:0}]},
+  data:{labels:['사용액','남은 한도'],datasets:[{data:[0,1],backgroundColor:['#3182f6','#e8f3ff'],borderWidth:0}]},
   options:{cutout:'78%',animation:false,plugins:{legend:{display:false},tooltip:{enabled:false}}}
 })
 if(compact) {

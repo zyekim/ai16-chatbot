@@ -8,15 +8,15 @@ article .markdown :is(p,ul,ol,blockquote,pre,table){margin:.7em 0}
 article .markdown p,#log article .markdown p{color:inherit;text-align:left;font-size:inherit;white-space:normal;margin:.65em 0}
 article .markdown :is(ul,ol){padding-left:1.5em}
 article .markdown li{margin:.2em 0}
-article .markdown li::marker{color:#6151c6}
-article .markdown blockquote{border-left:3px solid #9484e9;padding:.25em .9em;color:#52546a}
-article .markdown a{color:#5140bb;text-decoration:underline;font-size:inherit}
-article .markdown code{font: .91em/1.6 Consolas,monospace;background:#e9e7fb;color:#4938aa;padding:.12em .32em;border-radius:4px}
-article .markdown pre{white-space:pre;max-width:100%;overflow:auto;background:#212239;color:#f6f5ff;padding:14px;border-radius:10px}
+article .markdown li::marker{color:var(--action-text)}
+article .markdown blockquote{background:var(--surface);border-radius:10px;padding:.25em .9em;color:var(--secondary)}
+article .markdown a{color:var(--action-text);text-decoration:underline;font-size:inherit}
+article .markdown code{font: .91em/1.6 Consolas,monospace;background:var(--tint);color:var(--action-text);padding:.12em .32em;border-radius:4px}
+article .markdown pre{white-space:pre;max-width:100%;overflow:auto;background:var(--ink);color:var(--subtle);padding:14px;border-radius:10px}
 article .markdown pre code{font:14px/1.6 Consolas,monospace;white-space:pre;background:none;color:inherit;padding:0}
 article .markdown table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;font-size:.94em}
-article .markdown :is(td,th){border:1px solid #dcdcea;padding:.4em .7em;min-width:5em}
-article .markdown th{background:#ebeafb}
-article .markdown hr{border:0;border-top:1px solid #dcdcea;margin:1.2em 0}
+article .markdown :is(td,th){border:1px solid var(--line);padding:.4em .7em;min-width:5em}
+article .markdown th{background:var(--tint)}
+article .markdown hr{border:0;border-top:1px solid var(--line);margin:1.2em 0}
 article .markdown > :first-child,#log article .markdown > :first-child{margin-top:0}
 article .markdown > :last-child,#log article .markdown > :last-child{margin-bottom:0}

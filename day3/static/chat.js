@@ -171,7 +171,8 @@ $('form').onsubmit = async e => {
   $('#welcome').hidden = true
   bubble(messages.at(-1))
   const reply = {role:'assistant',model:item.label,content:''}
-  const line = bubble({...reply,content:'답변을 기다리고 있어요…'})
+  const line = bubble({...reply,content:'답변을 기다리고 있어요'})
+  line.body.classList.add("waiting")
   area.scrollTop = area.scrollHeight
   let done = false
   try {
@@ -199,7 +200,10 @@ $('form').onsubmit = async e => {
           }
         }
       }
-      if (reply.content) renderMarkdown(line.body,reply.content)
+      if (reply.content) {
+        line.body.classList.remove("waiting")
+        renderMarkdown(line.body,reply.content)
+      }
       area.scrollTop = area.scrollHeight
     }
     if (!done || !reply.content.trim()) throw 502

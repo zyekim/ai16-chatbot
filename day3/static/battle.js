@@ -146,7 +146,7 @@ $('form').onsubmit = async e => {
   const group = selected(), text = question.value.trim(), limit = Number($('select').value)
   if (controller || !text || group.length<2 || group.length>4) return
   const paid = group.filter(m=>m.paid)
-  if (paid.length && !confirm(paid.map(m=>m.label).join(', ')+'에 각각 한 번씩 유료 요청을 보냅니다. 모델당 최대 '+limit+'토큰이며 공유 예산을 사용합니다. 진행할까요?')) return
+  if (paid.length && !confirm(paid.map(m=>m.label).join(', ')+'에 각각 한 번씩 유료 요청을 보내요. 모델당 최대 '+limit+'토큰이고 공유 예산에서 차감돼요. 계속할까요?')) return
   controller = new AbortController()
   start(group,text)
   update()

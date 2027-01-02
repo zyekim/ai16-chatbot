@@ -1,0 +1,25 @@
+@font-face {
+  font-family: "Pretendard Variable";
+  src: url("/static/PretendardVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --accent: #3182f6;
+  --action-text: #1b64da;
+  --tint: #e8f3ff;
+  --ink: #191f28;
+  --secondary: #4e5968;
+  --muted: #6b7684;
+  --line: #e5e8eb;
+  --surface: #f2f4f6;
+  --subtle: #f9fafb;
+  --danger: #d22030;
+  --ui: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+body {font: 15px/1.5 var(--ui); letter-spacing: -.005em; color:var(--ink)}
+button, select, textarea {letter-spacing:inherit}
+:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+:is(#send,#create,#run):disabled {opacity:.3}
+:is(#send,#create,#run):enabled:active {background-image:linear-gradient(#00000042,#00000042)}
+output, #cost, .stats, .metric {font-variant-numeric:tabular-nums}

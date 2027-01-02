@@ -23,7 +23,7 @@
 <aside id="left">
 <div class="brand"><svg><use href="#flower"/></svg>모아<button class="close" aria-label="대화 목록 닫기">×</button></div>
 <button id="create"><span>＋</span> 새 대화</button>
-<a href="/battle" style="text-align:center;color:#5443c6;background:#efedff;padding:10px;border-radius:12px;text-decoration:none;font-weight:600;margin-top:10px">⚡ AI 모델 배틀</a>
+<a href="/battle" class="battle-link">AI 모델 배틀</a>
 <a id="devLink" href="/dev" hidden style="text-align:center;color:#5443c6;margin-top:12px;text-decoration:none">프롬프트 실험실 ↗</a>
 <h2>대화 기록</h2><nav></nav>
 <iframe id="usagePanel" title="OpenRouter 전체 사용량" src="/usage?compact" style="border:0;width:100%;height:138px;flex:none;margin:12px 0 4px"></iframe>
@@ -39,8 +39,8 @@
 <section id="scroll">
 <div id="welcome">
 <svg class="hero"><use href="#flower"/></svg>
-<h1>무엇을 도와드릴까요?</h1>
-<p>질문을 입력하거나 아래 예시로 시작해 보세요.</p>
+<h1>모아에게 물어보세요</h1>
+<p>아래 예시를 고르면 질문이 입력돼요.</p>
 <div id="examples">
 <button data-q="심야 라면집 이름을 세 개 추천해 줘."><svg viewBox="0 0 24 24"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg>아이디어 찾기<small>심야 라면집 이름 짓기</small></button>
 <button data-q="나는 배를 먹었다. 이 문장에서 '배'를 영어로 한 단어로 번역해 줘."><svg viewBox="0 0 24 24"><path d="M2 5h12M8 2v3m3 0Q10 13 3 16M5 8l6 7m1 6 5-12 5 12m-8-4h6"/></svg>문맥 번역<small>‘배’는 영어로 뭘까?</small></button>
@@ -50,8 +50,8 @@
 </section>
 <footer>
 <div id="notice" role="status"></div>
-<form><textarea maxlength="4000" placeholder="모아에게 물어보세요" rows="2" aria-label="메시지"></textarea>
-<div class="actions"><label><input type="checkbox" id="stream" checked><i></i>Stream</label><small id="cost"></small>
+<form><textarea maxlength="4000" placeholder="질문을 입력해 주세요" rows="2" aria-label="메시지"></textarea>
+<div class="actions"><label><input type="checkbox" id="stream" checked><i></i>실시간 답변</label><small id="cost"></small>
 <button id="send" aria-label="전송" disabled><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div></form>
 <small class="hint">Enter로 전송 · Shift + Enter로 줄바꿈</small>
 </footer>
