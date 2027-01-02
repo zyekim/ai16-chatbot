@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모아 · AI 모델 배틀</title>
+<link rel="stylesheet" href="/static/battle.css">
+<link rel="stylesheet" href="/static/markdown.css">
+<script defer src="/static/markdown-it.min.js"></script>
+<script defer src="/static/markdown.js"></script>
+<script defer src="/static/battle.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<a href="/" class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#6250d9"><ellipse id="petal" cx="50" cy="27" rx="15" ry="26"/><use href="#petal" transform="rotate(60 50 50)"/><use href="#petal" transform="rotate(120 50 50)"/><use href="#petal" transform="rotate(180 50 50)"/><use href="#petal" transform="rotate(240 50 50)"/><use href="#petal" transform="rotate(300 50 50)"/></g><path fill="white" d="M50 29Q52 48 71 50Q48 52 50 71Q48 48 29 50Q48 48 50 29"/></svg>모아</a>
+<nav><a href="/">채팅</a><a aria-current="page" href="/battle">모델 배틀</a></nav>
+<a class="usage" href="/usage" target="_blank" rel="noopener">사용량 ↗</a>
+</div></header>
+<main class="wrap">
+<div class="heading"><div><h1>AI 모델 배틀</h1><p>하나의 질문으로 답변과 속도, 토큰 사용량을 비교해 보세요.</p></div>
+<button id="demo">예시 결과 보기</button></div>
+<div class="layout">
+<aside>
+<div class="row"><h2>참가 모델</h2><b id="count"></b></div>
+<p>2~4개를 선택하세요.</p>
+<div id="choices"></div>
+<a class="budget" href="/usage" target="_blank" rel="noopener">전체 사용량 확인 ↗</a>
+</aside>
+<section>
+<form>
+<textarea aria-label="공통 질문" placeholder="모든 모델에 보낼 질문을 입력하세요" maxlength="2000" rows="3"></textarea>
+<div class="suggest"><button type="button">라면집 작명</button><button type="button">문맥 번역</button><button type="button">코드 설명</button><button type="button">논리 추론</button></div>
+<div class="controls">
+<label>모델당 최대 출력 <select aria-label="최대 출력 토큰"><option value="256">256 토큰</option><option value="512" selected>512 토큰</option><option value="1024">1,024 토큰</option><option value="2048">2,048 토큰</option></select></label>
+<button type="submit" id="run" disabled>배틀 시작 →</button><button type="button" id="stop" hidden>중단</button>
+</div>
+<p id="cost"></p></form>
+<div class="row results"><h2>비교 결과</h2><b id="status" role="status">준비 중</b></div>
+<div id="prompt"></div>
+<div id="score"></div>
+<div id="cards"></div>
+<p class="foot">첫 응답은 첫 글자가 도착한 시간, 완료는 마지막 응답까지 걸린 시간입니다. 네트워크 지연이 포함됩니다. 토큰 수는 OpenRouter가 제공한 값이며 미제공 시 —로 표시됩니다.</p>
+</section>
+</div>
+</main></body></html>

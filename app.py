@@ -26,6 +26,12 @@ MODELS = {
     "deepseek/deepseek-v4.1-flash-1214": ("DeepSeek V4.1 Flash 1214", ALL),
     "mistralai/mistral-5-flash": ("Mistral 5 Flash", ["top_p", "max_tokens"]),
 }
+BATTLE_MODELS = {
+    "google/gemma-4-31b-it:free": "Gemma 4 31B",
+    "nvidia/nemotron-3.5-lightning:free": "Nemotron 3.5 Lightning",
+    "z-ai/glm-5.3:free": "GLM 5.3",
+    **{mid: title for mid, (title, _) in MODELS.items() if mid != FREE},
+}
 app = FastAPI()
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 
@@ -117,6 +123,12 @@ async def events(body, key):
                 raise ValueError()
             if item.get("model"):
                 yield {"model": item["model"]}
+            if isinstance(item.get("usage"), dict):
+                counts = {name: value for name, value in item["usage"].items()
+                          if name in ("prompt_tokens", "completion_tokens", "total_tokens")
+                          and type(value) is int and value >= 0}
+                if counts:
+                    yield {"usage": counts}
             if not item.get("choices"):
                 continue
             choice = item["choices"][0]
@@ -147,12 +159,47 @@ async def chat(req: Chat):
     last = req.messages[-1]
     if last.role != "user" or not last.content.strip() or len(last.content) > 4000:
         raise HTTPException(400)
+    return stream_reply(req.payload())
+
+
+@app.get("/battle")
+def battle_page():
+    return FileResponse(ROOT / "static/battle.html")
+
+
+@app.get("/api/battle/models")
+def battle_models():
+    return [{"id": mid, "label": label, "paid": mid in MODELS}
+            for mid, label in BATTLE_MODELS.items()]
+
+
+class Battle(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    model: str
+    question: str = Field(min_length=1, max_length=2000)
+    max_tokens: Literal[256, 512, 1024, 2048] = 512
+
+
+@app.post("/api/battle")
+async def battle(req: Battle):
+    if req.model not in BATTLE_MODELS:
+        raise HTTPException(400)
+    return stream_reply({
+        "model": req.model, "stream": True, "max_tokens": req.max_tokens,
+        "messages": [
+            {"role": "system", "content": "기본적으로 한국어로 간결하게 답하세요. 요청한 언어와 형식을 지키세요."},
+            {"role": "user", "content": req.question},
+        ],
+    })
+
+
+def stream_reply(body):
     key = api_key()
     if not key:
         raise HTTPException(503, "OPENROUTER_API_KEY 설정을 확인하세요.")
 
     async def lines():
-        async for event in events(req.payload(), key):
+        async for event in events(body, key):
             yield json.dumps(event, ensure_ascii=False) + "\n"
 
     return StreamingResponse(lines(), media_type="application/x-ndjson",

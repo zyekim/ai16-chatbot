@@ -6,3 +6,7 @@ __pycache__/
 *.pyc
 node_modules/
 .git/
+
+dev_lab.py
+developer/
+test_dev_lab.py
