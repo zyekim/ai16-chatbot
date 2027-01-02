@@ -9,6 +9,9 @@ const params = {
 }
 const storageKey = 'moa.local.v1'
 const usagePanel = $('#usagePanel')
+if (location.origin === 'http://127.0.0.1:8000') {
+  fetch('/api/dev/models').then(res => { $('#devLink').hidden = !res.ok }).catch(() => {})
+}
 const fresh = () => ({id: crypto.randomUUID(), messages: []})
 let sessions = [], current, models = [], pending
 try { sessions = JSON.parse(localStorage.getItem(storageKey)) || [] } catch {}
@@ -64,6 +67,7 @@ function bubble(m) {
   const row = el('article','',m.role)
   const label = el('strong',m.model || '나')
   const body = el('div',m.content)
+  if (m.role === 'assistant') renderMarkdown(body,m.content)
   row.append(label,body)
   if (m.truncated) row.append(el('small',lengthNote))
   chat.append(row)
@@ -186,7 +190,7 @@ $('form').onsubmit = async e => {
         const event = JSON.parse(row)
         if (event.error) throw event.error
         if (event.model) line.label.textContent = reply.model = event.model
-        if (event.text) line.body.textContent = reply.content += event.text
+        if (event.text) reply.content += event.text
         if (event.done) {
           done = true
           if (event.truncated) {
@@ -195,6 +199,7 @@ $('form').onsubmit = async e => {
           }
         }
       }
+      if (reply.content) renderMarkdown(line.body,reply.content)
       area.scrollTop = area.scrollHeight
     }
     if (!done || !reply.content.trim()) throw 502

@@ -1,0 +1,101 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--violet:#5944d2;--line:#e3e4ef;--sub:#696981;--pale:#f0eeff}
+body{margin:0;background:#f7f8fc;color:#23233b;font:15px/1.55 "Segoe UI","Malgun Gothic",sans-serif;letter-spacing:-.3px}
+.wrap{width:min(95%,1480px);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+header .wrap,.row,.brand,.tabs{display:flex;gap:9px;align-items:center}
+header .wrap{height:66px;gap:16px}
+a{color:var(--violet);text-decoration:none;font-size:14px;margin-left:auto}
+.brand{color:inherit;font-size:22px;font-weight:bold;margin:0}
+svg{width:32px}
+.badge,code,#mode{font-size:12px;padding:4px 9px;border-radius:9px;background:var(--pale);color:var(--violet)}
+.intro{margin:26px 0 20px}
+h1,h2,p{margin:0}
+h1{font-size:28px;letter-spacing:-1.4px}
+h2{font-size:17px}
+p,small{color:var(--sub);font-size:13px;overflow-wrap:anywhere}
+.intro p{font-size:15px}
+.workspace{display:grid;grid-template-columns:1fr 1.23fr 1.03fr;gap:16px;margin-bottom:30px}
+section{min-width:0;background:white;border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;gap:12px;padding:20px;min-height:650px;height:calc(100dvh - 205px);box-shadow:0 3px 12px #24137e04}
+.workspace .config{min-height:650px}
+article button{display:block;margin-top:10px}
+.row{justify-content:space-between}
+button,input,textarea,select{font:inherit;border:1px solid #dbdce9;border-radius:10px;min-width:0;background:white;padding:9px 10px;color:inherit}
+button,select{cursor:pointer;font-size:14px}
+button{white-space:nowrap;color:var(--violet);font-weight:600}
+button:hover:not(:disabled){border-color:var(--violet)}
+button:disabled{opacity:.5;cursor:default}
+select,input:not([type=checkbox]){flex:1;width:100%}
+input[type=checkbox]{accent-color:var(--violet)}
+label{font-size:14px;font-weight:600}
+.field select{margin-top:7px}
+textarea{width:100%;resize:none;line-height:1.7}
+:focus-visible{outline:2px solid #9a8afa;outline-offset:1px}
+#system{flex:1;min-height:100px}
+.line{border-top:1px solid var(--line);margin:4px 0}
+#log,pre{overflow:auto;flex:1;min-height:0;overflow-wrap:anywhere;white-space:pre-wrap}
+#log{display:flex;flex-direction:column;gap:16px}
+#log p{margin:auto;text-align:center;white-space:pre-line}
+article{max-width:95%;padding:12px 14px;background:#f5f6fa;border-radius:14px 14px 14px 4px}
+article.user{align-self:flex-end;background:var(--pale);border-radius:14px 14px 4px}
+article b{display:block;font-size:12px;margin-bottom:6px;color:var(--violet)}
+#notice{color:#ad4128;font-size:13px}
+form{border:1px solid #cecce1;border-radius:15px;padding:10px}
+form:focus-within{border-color:var(--violet)}
+#question{padding:4px;border:none;outline:none}
+form label{margin-right:auto;font-size:13px}
+.primary{background:var(--violet);color:white;border-color:transparent}
+.tabs{padding:4px;gap:4px;background:#f3f3fa;border-radius:12px}
+.tabs button{flex:1;border:0;background:none;color:var(--sub)}
+.tabs [aria-pressed=true]{background:white;color:var(--violet);box-shadow:0 2px 5px #3129820f}
+pre{margin:0;background:#212239;color:#e0dffc;border-radius:13px;padding:16px;font:13px/1.8 Consolas,monospace}
+@media(max-width:1050px){.workspace{grid-template-columns:1fr 1.2fr}.inspect{grid-column:1/-1;min-height:380px;height:440px}}
+@media(max-width:720px){.workspace{display:flex;flex-direction:column}section{padding:15px;height:610px}.config{height:550px;min-height:0}.wrap{width:93%}.intro{margin:16px 0}h1{font-size:24px}.intro p{font-size:13px}button{font-size:13px;padding:9px 7px}form .row{gap:5px}textarea,input,select{font-size:16px}header .wrap{gap:9px}}
+.intro nav{background:#e9eaf3}
+.intro nav a{margin:0;white-space:nowrap;padding:9px 22px;border-radius:9px;color:#60617a;font-weight:600}
+.intro nav [aria-current=page]{background:white;color:var(--violet);box-shadow:0 2px 6px #30276a12}
+#settings{border:0;min-width:0;padding:0;margin:0;display:grid;gap:15px}
+#comparison{margin:0 auto 60px;max-width:1200px}
+.panel{min-width:0;background:white;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bar label{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.bar select{width:auto}
+.counts{margin-left:auto;text-align:right}
+.counts small{display:block}
+#runComparison{padding:12px 18px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pair label{white-space:nowrap;font-size:16px}
+.pair select{max-width:48%}
+.tag{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;margin-right:5px;font-weight:700;background:var(--pale);color:var(--violet)}
+.pair .panel:nth-child(2) .tag{color:#007466;background:#daf6ef}
+#comparison textarea{resize:vertical;display:block}
+.pair textarea{margin-top:12px}
+#questions{margin:12px 0;display:grid;gap:8px}
+#questions span{font-size:13px;color:var(--sub);font-weight:600}
+#questions textarea{field-sizing:content;min-height:46px;max-height:220px;flex:1;line-height:1.55}
+#questions button{color:var(--sub);border-color:transparent}
+#questions button:hover{color:#ac412d;background:#fff3ef}
+#progressBar{margin:24px 0 12px;scroll-margin-top:20px;font-weight:600}
+#results details{color:var(--sub);font-size:14px}
+#results summary{cursor:pointer;color:var(--violet)}
+#results details p,#results h3{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;margin:12px 0}
+#results h3{font-size:16px;margin-top:26px}
+#results article{max-width:100%}
+.timing,.metrics{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.metrics{padding:10px 0 12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.warning{color:#ad4128;margin-top:12px}
+@media(max-width:970px){.bar label{flex:1}.bar select{width:100%}.counts{margin:0;text-align:left;flex:1 0 50%}}
+@media(max-width:720px){
+  .intro.row{align-items:stretch;flex-direction:column}
+  .intro nav a{flex:1;text-align:center}
+  .pair{grid-template-columns:minmax(0,1fr);gap:10px}
+  .panel{padding:14px}
+  .bar{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .bar label{min-width:0}
+  .counts{text-align:center}
+  .pair label{font-size:14px}
+  .pair select{max-width:44%;font-size:14px}
+  #questions .row{gap:5px}
+  #questions textarea{min-height:80px}
+}

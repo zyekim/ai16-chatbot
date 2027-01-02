@@ -10,6 +10,27 @@ question = [{"role":"user","content":"심야 라면집 이름을 세 개 추천�
 
 
 class Tests(unittest.TestCase):
+    @patch("app.api_key", return_value="mock")
+    def test_battle(self, _):
+        catalog = client.get("/api/battle/models").json()
+        self.assertEqual(len(catalog), 7)
+        self.assertTrue(all(m["id"].endswith(":free") for m in catalog if not m["paid"]))
+
+        async def fake(body, key):
+            self.assertTrue(body["stream"])
+            self.assertEqual(body["messages"][-1]["content"], "질문")
+            yield {"choices":[{"delta":{"content":"답"}}]}
+            yield {"choices":[], "usage":{"prompt_tokens":8, "completion_tokens":4,
+                                          "total_tokens":12, "private":"hidden"}}
+
+        with patch("app.generate", fake):
+            for m in catalog:
+                result = client.post("/api/battle", json={"model":m["id"], "question":"질문"})
+                self.assertIn('"total_tokens": 12', result.text)
+                self.assertNotIn("hidden", result.text)
+        for model, text, status in [("invalid","질문",400),(catalog[0]["id"],"   ",422)]:
+            self.assertEqual(client.post("/api/battle", json={"model":model,"question":text}).status_code,status)
+
     @patch("app.api_key", return_value="test-only")
     def test_usage_public_fields(self, _):
         values = dict(limit=1, limit_remaining=.75, usage=.25, usage_daily=.1,
