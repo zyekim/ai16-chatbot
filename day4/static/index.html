@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Promptly · 프롬프트 제작기</title>
+<link rel="stylesheet" href="/assets/style.css?v=turns7"><link rel="icon" href="/assets/paper.svg">
+<body>
+<aside>
+<a class="brand" href="/"><span>✳</span>Promptly</a>
+<button id="new"><i data-i="plus"></i>새 대화</button>
+<a id="compare" href="/compare" hidden><i data-i="compare"></i>모델 비교<small>LOCAL</small></a>
+<section class="history"><b>최근 대화</b><div id="sessions"></div></section>
+<button id="version"><i data-i="file"></i>시스템 프롬프트<small>v1</small></button>
+</aside>
+<div id="shade"></div>
+<main>
+<header>
+<button id="menu" aria-label="사이드바 열고 닫기"><i data-i="menu"></i></button>
+<label id="picker"><i data-i="cube"></i><select id="model" aria-label="모델 선택"></select><i data-i="down"></i></label>
+<strong id="compareTitle" hidden>모델 비교</strong>
+<span id="mock" hidden>모의 응답</span>
+<label id="toggle">Stream<input type="checkbox" checked id="stream"><span></span></label>
+<button id="usage" hidden title="OpenRouter 키 누적 사용액 새로고침">사용량 조회 ↻</button>
+</header>
+<section id="chat" class="empty">
+<div id="messages" aria-live="polite"></div>
+<div id="intro">
+<img src="/assets/paper.svg" alt="" width="122">
+<h1>어떤 요청을 만들까요?</h1>
+<p>아이디어를 편하게 적어 주세요. AI 에이전트에 쓸 프롬프트로 다듬어 드릴게요.</p>
+</div>
+<form id="composer">
+<textarea aria-label="메시지" placeholder="만들고 싶은 것, 바꾸고 싶은 것을 적어 보세요" rows="2" maxlength="32000" required></textarea>
+<div class="row"><label id="search"><input type="checkbox" autocomplete="off" id="web">웹 검색 <small>선택 시 검색료 별도</small></label>
+<button id="send" aria-label="전송"><i data-i="up"></i></button></div>
+</form>
+<div id="ideas"></div>
+</section>
+<section id="lab" hidden>
+<h1>모델 비교</h1><p>질문과 모델의 각 조합은 독립된 새 대화로 실행됩니다.</p>
+<form id="experiment">
+<div class="row"><h3>질문</h3><button id="add" type="button"><i data-i="plus"></i>질문 추가</button></div>
+<div id="questions"></div>
+<h3>모델 선택</h3>
+<div id="choices"></div>
+<div class="row"><output></output><button id="run"><i data-i="play"></i>비교 실행</button></div>
+</form>
+<div id="results" aria-live="polite"></div>
+</section>
+</main>
+<dialog><div class="row"><strong>시스템 프롬프트 · v1</strong><button aria-label="닫기"><i data-i="x"></i></button></div><p></p></dialog>
+<script type="module" src="/assets/app.js?v=turns7"></script>
+</body></html>
